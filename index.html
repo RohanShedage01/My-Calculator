@@ -89,4 +89,55 @@
       </div>
     </div>
 </body>
+
+<script>
+  const screen = document.querySelector(".screen");
+  const buttons = document.querySelectorAll("button");
+
+  let currentValue = "";
+  let memory = 0;
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const value = button.innerText;
+
+     
+      if (value === "AC") {
+        currentValue = "";
+        screen.value = "0";
+        return;
+      }
+
+     
+      if (value === "M+") {
+        memory += Number(currentValue || 0);
+        return;
+      }
+
+     
+      if (value === "=") {
+        try {
+          currentValue = currentValue
+            .replace(/X/g, "*")
+            .replace(/%/g, "/100");
+
+          screen.value = eval(currentValue);
+          currentValue = screen.value;
+        } catch {
+          screen.value = "Error";
+          currentValue = "";
+        }
+        return;
+      }
+
+      
+      if (value === "." && currentValue.includes(".")) return;
+
+      
+      currentValue += value;
+      screen.value = currentValue;
+    });
+  });
+</script>
+
 </html>
